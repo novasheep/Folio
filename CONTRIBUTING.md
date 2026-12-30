@@ -24,8 +24,16 @@ python scripts/serve_docs.py --port 3888
 python scripts/build_index.py
 ```
 
+## 多分支开发规范
+
+本仓库采用清晰的双主干 + 特性分支开发模型：
+
+- **`main`**：稳定发布分支，始终保持可部署状态，合并后自动触发 GitHub Pages 上线；发布新版本时打 `vX.Y.Z` 标签触发自动打包 Release。
+- **`dev`**：日常集成分支，新功能与修复优先合并到 `dev` 验证无误后再合入 `main`。
+- **`feat/*` / `fix/*` / `docs/*`**：从 `dev` 切出的短期特性/修复分支，PR 合并后删除。
+
 ## 提交 Pull Request
 
-1. Fork 本仓库并创建特性分支：`git checkout -b feat/your-feature`
+1. Fork 本仓库并基于 `dev` 分支创建特性分支：`git checkout -b feat/your-feature origin/dev`
 2. 保持提交记录清晰简洁（推荐使用 Conventional Commits，如 `feat: ...`、`fix: ...`、`docs: ...`）
-3. 推送分支并发起 Pull Request，附上改动说明及界面截图（如涉及 UI 变更）
+3. 推送分支并向 `dev` 发起 Pull Request，附上改动说明及界面截图（如涉及 UI 变更）

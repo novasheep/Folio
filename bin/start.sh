@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PID_FILE="$REPO_ROOT/.preview.pid"
 PORT="${1:-3888}"
 URL="http://localhost:${PORT}/home.html"

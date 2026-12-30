@@ -1,0 +1,67 @@
+name: Release Folio
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build BM25 index & static manifest
+        run: python scripts/build_index.py
+
+      - name: Package portable ZIP
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            TAG="${{ inputs.tag }}"
+          fi
+          STAGE="Folio-${TAG}"
+          mkdir -p "${STAGE}"
+          cp -r bin docs scripts LICENSE README.md CONTRIBUTING.md .gitignore .gitattributes "${STAGE}/"
+          zip -r "Folio-${TAG}-portable.zip" "${STAGE}"
+          echo "RELEASE_TAG=${TAG}" >> "$GITHUB_ENV"
+          echo "ZIP_FILE=Folio-${TAG}-portable.zip" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: "Folio ${{ env.RELEASE_TAG }}"
+          generate_release_notes: true
+          files: |
+            ${{ env.ZIP_FILE }}
+          body: |
+            ## ✨ Folio ${{ env.RELEASE_TAG }}
+
+            本地优先（Local-First）、零第三方依赖的笔记、博客与科研一体化工作台。
+
+            ### 🌐 在线体验 (GitHub Pages)
+            - 🏠 引导首页：https://novasheep.github.io/Folio/home.html
+            - 📖 阅读器 / 博客站：https://novasheep.github.io/Folio/
+            - ✍️ Notion 风格在线沙盒编辑器：https://novasheep.github.io/Folio/editor.html
+
+            ### 📦 开箱即用下载
+            下载下方附件 **`Folio-${{ env.RELEASE_TAG }}-portable.zip`** 解压即可使用（仅需 Python 3.8+，无需 `pip install`）：
+            - **Windows**：双击 `bin/创建桌面快捷方式.bat` 创建桌面图标，或直接双击 `bin/启动 Folio.bat`
+            - **macOS / Linux**：运行 `chmod +x bin/*.sh && ./bin/start.sh`

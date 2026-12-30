@@ -166,21 +166,21 @@ flowchart LR
      ```
    - **非 Git 用户**：点击本页面右上角绿色 **`<> Code` → `Download ZIP`**，解压到任意目录（例如 `D:\Folio`）。
 2. **创建桌面快捷方式（仅首次需要）**：
-   双击项目根目录下的 **`创建桌面快捷方式.bat`**，桌面上会自动生成一个带专属图标的 **Folio** 快捷方式。
+   进入 `bin/` 目录，双击 **`bin/创建桌面快捷方式.bat`**，桌面上会自动生成一个带专属图标的 **Folio** 快捷方式。
 3. **随开随关，优雅常驻**：
-   - **启动**：双击桌面 **Folio** 图标（或项目根目录 `启动 Folio.bat`），后台**无黑框静默启动**并自动打开浏览器，同时在任务栏右下角显示 Folio 托盘图标。
+   - **启动**：双击桌面 **Folio** 图标（或 `bin/启动 Folio.bat`），后台**无黑框静默启动**并自动打开浏览器，同时在任务栏右下角显示 Folio 托盘图标。
    - **托盘菜单**：左键双击托盘图标直达页面；右键托盘图标可一键跳转首页 / 阅读器 / 编辑器、手动重建搜索索引或彻底退出后台服务。
-   - **关闭**：右键任务栏托盘图标选择 **「退出 Folio」**，或直接双击 `关闭 Folio.bat`。
+   - **关闭**：右键任务栏托盘图标选择 **「退出 Folio」**，或直接双击 `bin/关闭 Folio.bat`。
 
 ### 方式二：macOS / Linux 用户
 
 ```bash
 git clone https://github.com/novasheep/Folio.git
 cd Folio
-chmod +x start.sh stop.sh
+chmod +x bin/start.sh bin/stop.sh
 
-./start.sh   # 后台启动本地热重载服务并自动打开浏览器
-./stop.sh    # 一键停止后台服务
+./bin/start.sh   # 后台启动本地热重载服务并自动打开浏览器
+./bin/stop.sh    # 一键停止后台服务
 ```
 
 或者直接用 Python 一行启动（自定义端口）：
@@ -260,13 +260,18 @@ python3 scripts/serve_docs.py --port 3888
 
 ```text
 Folio/
-├── .github/workflows/
-│   └── deploy-pages.yml         # GitHub Actions 自动构建索引并部署 GitHub Pages
+├── .github/
+│   ├── workflows/
+│   │   ├── deploy-pages.yml     # GitHub Actions 自动构建索引并部署 GitHub Pages
+│   │   └── release.yml          # 推送 v* 标签自动打包 portable.zip 并发布 Release
+│   ├── ISSUE_TEMPLATE/          # Bug 反馈与功能建议模板
+│   └── PULL_REQUEST_TEMPLATE.md # PR 规范模板
 ├── assets/screenshots/          # README 展示截图
-├── 启动 Folio.bat               # Windows 无黑框一键启动（含系统托盘）
-├── 关闭 Folio.bat               # Windows 一键停止后台服务与托盘
-├── 创建桌面快捷方式.bat          # 一键生成带独立图标的桌面快捷方式
-├── start.sh / stop.sh           # macOS / Linux 一键启停脚本
+├── bin/                         # 跨平台一键启停脚本
+│   ├── 启动 Folio.bat           # Windows 无黑框一键启动（含系统托盘）
+│   ├── 关闭 Folio.bat           # Windows 一键停止后台服务与托盘
+│   ├── 创建桌面快捷方式.bat      # 一键生成带独立图标的桌面快捷方式
+│   └── start.sh / stop.sh       # macOS / Linux 一键启停脚本
 ├── docs/                        # 全部文档与纯静态站点（GitHub Pages 发布目录）
 │   ├── .nojekyll                # 防止 GitHub Pages 忽略下划线开头的目录
 │   ├── home.html                # 平台极简引导首页
@@ -278,11 +283,14 @@ Folio/
 │   ├── _pdfs/                   # 本地 PDF 文献库（内置示例 sample.pdf）
 │   ├── _theme/                  # 主题样式、图标、BM25 索引、模板配置与全离线 vendor 库
 │   └── tutorial/                # 内置使用教程与学术排版完全指南
-└── scripts/                     # 零依赖 Python 本地服务、BM25 索引构建、托盘与快捷方式脚本
-    ├── serve_docs.py            # 本地热重载与编辑 API 服务
-    ├── build_index.py           # 一体化构建：BM25 索引 + 统计面板 + 静态文件清单
-    ├── tray_app.ps1             # Windows 系统托盘常驻程序
-    └── create-shortcut.ps1      # 桌面快捷方式生成器
+├── scripts/                     # 零依赖 Python 本地服务、BM25 索引构建、托盘与快捷方式脚本
+│   ├── serve_docs.py            # 本地热重载与编辑 API 服务
+│   ├── build_index.py           # 一体化构建：BM25 索引 + 统计面板 + 静态文件清单
+│   ├── tray_app.ps1             # Windows 系统托盘常驻程序
+│   └── create-shortcut.ps1      # 桌面快捷方式生成器
+├── CONTRIBUTING.md              # 贡献指南与多分支开发规范
+├── LICENSE                      # MIT 开源协议
+└── README.md                    # 项目总览与使用手册
 ```
 
 ---
@@ -292,7 +300,7 @@ Folio/
 <details>
 <summary><b>Q1: 为什么在 GitHub Pages 上打开编辑器时，提示「在线体验模式」？</b></summary>
 
-GitHub Pages 是纯静态托管服务，没有运行本地 Python 写盘后端。因此 Folio 编辑器会自动切换到**在线体验沙盒模式**，将你在网页上做的所有修改保存在浏览器的 `localStorage` 中，方便免安装体验。如果需要将编辑结果直接保存为本地 `.md` 文件并配合 Git 同步，请克隆/下载仓库到本地运行 `启动 Folio.bat` 或 `./start.sh`。
+GitHub Pages 是纯静态托管服务，没有运行本地 Python 写盘后端。因此 Folio 编辑器会自动切换到**在线体验沙盒模式**，将你在网页上做的所有修改保存在浏览器的 `localStorage` 中，方便免安装体验。如果需要将编辑结果直接保存为本地 `.md` 文件并配合 Git 同步，请克隆/下载仓库到本地运行 `bin/启动 Folio.bat` 或 `./bin/start.sh`。
 
 </details>
 
@@ -306,7 +314,7 @@ GitHub Pages 是纯静态托管服务，没有运行本地 Python 写盘后端�
 <details>
 <summary><b>Q3: Windows 双击启动脚本提示找不到 Python 怎么办？</b></summary>
 
-请前往 [python.org](https://www.python.org/downloads/) 下载安装 Python 3.8 或更高版本，安装时务必勾选底部的 **`Add Python to PATH`**，然后重新双击 `启动 Folio.bat` 即可。
+请前往 [python.org](https://www.python.org/downloads/) 下载安装 Python 3.8 或更高版本，安装时务必勾选底部的 **`Add Python to PATH`**，然后重新双击 `bin/启动 Folio.bat` 即可。
 
 </details>
 

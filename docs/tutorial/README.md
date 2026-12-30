@@ -18,17 +18,17 @@
 
 ### 第一步：一键创建桌面快捷方式
 
-双击项目根目录下的：
+双击 `bin/` 目录下的：
 
 ```text
-创建桌面快捷方式.bat
+bin/创建桌面快捷方式.bat
 ```
 
 脚本会在你的 Windows 桌面上创建一个带专属绿色图标的 **`Folio`** 快捷方式。
 
 ### 第二步：双击启动，自由使用
 
-双击桌面上的 **`Folio`** 图标（或项目根目录的 `启动 Folio.bat`）：
+双击桌面上的 **`Folio`** 图标（或 `bin/启动 Folio.bat`）：
 
 1. 后台静默启动本地服务（无黑框闪烁），并自动重建全文搜索索引；
 2. 自动在浏览器中打开引导首页 `http://localhost:3888/home.html`；
@@ -47,7 +47,7 @@
 | **退出 Folio** | 优雅关闭后台本地服务并退出托盘图标 |
 
 > [!TIP]
-> 如果你已经启动了 Folio，再次双击桌面快捷方式不会重复开启端口冲突的进程，而是会直接为你打开浏览器界面。需要手动停止时，也可以直接双击根目录的 `关闭 Folio.bat`。
+> 如果你已经启动了 Folio，再次双击桌面快捷方式不会重复开启端口冲突的进程，而是会直接为你打开浏览器界面。需要手动停止时，也可以直接双击 `bin/关闭 Folio.bat`。
 
 ---
 
@@ -57,13 +57,13 @@
 
 ```bash
 # 赋予脚本执行权限（首次）
-chmod +x start.sh stop.sh
+chmod +x bin/start.sh bin/stop.sh
 
 # 启动本地服务并打开浏览器
-./start.sh
+./bin/start.sh
 
 # 停止后台服务
-./stop.sh
+./bin/stop.sh
 ```
 
 ---
@@ -84,10 +84,11 @@ chmod +x start.sh stop.sh
 
 ```text
 Folio/
-├── 启动 Folio.bat          # Windows 一键启动（含系统托盘）
-├── 关闭 Folio.bat          # Windows 一键停止后台服务
-├── 创建桌面快捷方式.bat           # 一键生成带图标的桌面软件快捷方式
-├── start.sh / stop.sh           # macOS / Linux 一键启停脚本
+├── bin/                         # 跨平台一键启停脚本
+│   ├── 启动 Folio.bat           # Windows 一键启动（含系统托盘）
+│   ├── 关闭 Folio.bat           # Windows 一键停止后台服务
+│   ├── 创建桌面快捷方式.bat      # 一键生成带图标的桌面软件快捷方式
+│   └── start.sh / stop.sh       # macOS / Linux 一键启停脚本
 ├── docs/                        # 你的全部知识库数据（纯 Markdown + 静态资源）
 │   ├── home.html                # 平台引导首页
 │   ├── index.html               # 阅读器 / 博客主入口
