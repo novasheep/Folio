@@ -22,7 +22,7 @@
     "syncScroll": true,
     "showToc": true,
     "showMinimap": true,
-    "showGuide": false,
+    "showGuide": true,
     "openMode": "browser",
     "closeToExit": true
   }

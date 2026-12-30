@@ -66,7 +66,15 @@
     };
 
     function loadPrefs() {
-        try { return Object.assign({}, DEFAULT_PREFS, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); }
+        try {
+            if (!localStorage.getItem('folio-demo-init-v1')) {
+                localStorage.setItem('folio-demo-init-v1', '1');
+                var old = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+                var upgraded = Object.assign({}, old, { showStats: true, showWordCount: true, showGuideBtn: true, showEditBtn: true });
+                localStorage.setItem(PREFS_KEY, JSON.stringify(upgraded));
+            }
+            return Object.assign({}, DEFAULT_PREFS, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'));
+        }
         catch (e) { return Object.assign({}, DEFAULT_PREFS); }
     }
 
