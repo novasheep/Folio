@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folio</title>
+<link rel="icon" type="image/png" sizes="256x256" href="./_theme/icon-256.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./_theme/icon-48.png">
+<link rel="icon" type="image/svg+xml" href="./_theme/logo.svg">
+<style>
+:root {
+    --bg: #faf9f6;
+    --bg-subtle: #f3f1ec;
+    --ink: #141413;
+    --ink-2: #575652;
+    --ink-3: #8c8a84;
+    --line: rgba(20, 20, 19, 0.10);
+    --line-strong: rgba(20, 20, 19, 0.22);
+    --btn-bg: #141413;
+    --btn-fg: #faf9f6;
+    --btn-hover: #2c2c2a;
+    --accent: #0f766e;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111211;
+        --bg-subtle: #191a19;
+        --ink: #f3f2ee;
+        --ink-2: #a5a39c;
+        --ink-3: #6e6d67;
+        --line: rgba(243, 242, 238, 0.10);
+        --line-strong: rgba(243, 242, 238, 0.24);
+        --btn-bg: #f3f2ee;
+        --btn-fg: #111211;
+        --btn-hover: #dedcd6;
+        --accent: #34d399;
+    }
+}
+* { box-sizing: border-box; }
+html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 100% 透明顶栏，与页面底色浑然一体 */
+.topbar {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 26px 32px 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+}
+.brand img {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+.top-meta {
+    font-size: 13px;
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: color .15s;
+}
+.top-meta:hover { color: var(--ink); }
+
+/* 主视觉区：克制留白 + 纸张排版感 */
+.hero {
+    flex: 1;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 96px 32px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+.hero-mark {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 28px;
+}
+.hero h1 {
+    margin: 0 0 18px;
+    font-family: "Georgia", "Songti SC", "STSong", "Noto Serif SC", -apple-system, BlinkMacSystemFont, "PingFang SC", serif;
+    font-size: clamp(32px, 4.6vw, 52px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+.hero p {
+    margin: 0 0 38px;
+    max-width: 480px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    font-weight: 400;
+}
+
+.actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-size: 14.5px;
+    font-weight: 550;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+.btn:active { transform: scale(0.985); }
+.btn-primary {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+}
+.btn-primary:hover {
+    background: var(--btn-hover);
+}
+.btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+}
+.btn-ghost:hover {
+    background: var(--bg-subtle);
+    border-color: var(--ink);
+}
+.btn-text {
+    height: 44px;
+    padding: 0 14px;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color .15s;
+}
+.btn-text:hover { color: var(--ink); }
+
+/* 底部三栏细线索引（去卡片化，无图标盒子） */
+.pillars {
+    width: 100%;
+    max-width: 980px;
+    margin: 24px auto 0;
+    padding: 0 32px 44px;
+}
+.pillars-grid {
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px;
+}
+.pillar-num {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3);
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+}
+.pillar h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+.pillar p {
+    margin: 0;
+    font-size: 13.8px;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.foot {
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 32px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-3);
+}
+
+@media (max-width: 780px) {
+    .topbar { padding: 20px 20px 0; }
+    .hero { padding: 64px 20px 44px; }
+    .pillars { padding: 0 20px 32px; }
+    .pillars-grid { grid-template-columns: 1fr; gap: 24px; }
+    .foot { padding: 14px 20px 26px; flex-direction: column; gap: 6px; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <a class="brand" href="./home.html">
+            <img src="./_theme/logo.svg" alt="Folio">
+            <span>Folio</span>
+        </a>
+        <a class="top-meta" href="https://github.com/novasheep/Folio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </header>
+
+    <main class="hero">
+        <img class="hero-mark" src="./_theme/logo.svg" alt="Folio">
+        <h1>笔记、博客与研究，<br>写在同一张纸上。</h1>
+        <p>本地优先的 Markdown 工作台。支持块编辑、学术排版、PDF 预览与离线全文检索，开箱即用。</p>
+        <div class="actions">
+            <a class="btn btn-primary" href="./#/">
+                <span>进入阅读器</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="./editor.html">
+                <span>打开编辑器</span>
+            </a>
+        </div>
+    </main>
+
+    <section class="pillars">
+        <div class="pillars-grid">
+            <div class="pillar">
+                <div class="pillar-num">01</div>
+                <h3>流畅写作，纯文本保存</h3>
+                <p>块编辑、斜杠命令与源码分屏自由切换，内置模板与目录归档，全部内容以 Markdown 明文留存在本地。</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-num">02</div>
+                <h3>为学术与长文而生</h3>
+                <p>原生支持 KaTeX 公式、Mermaid 图表、双向文献脚注与 PDF 整页全屏预览，搭配毫秒级离线全文检索。</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-num">03</div>
+                <h3>本地软件，亦是博客</h3>
+                <p>一键创建桌面快捷方式与系统托盘，随开随关；归档私密草稿后，可直接推送发布为静态个人博客。</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <span>Folio · Local-first Markdown Workspace</span>
+        <span>Zero dependencies · Pure Markdown</span>
+    </footer>
+</div>
+<script>
+(function () {
+    if (!/^localhost$|^127\.0\.0\.1$/i.test(location.hostname)) return;
+    var tid = 'home_' + Math.random().toString(36).slice(2) + '_' + Date.now();
+    var es = null;
+    try { if (window.EventSource) es = new EventSource('/__api/session?tabId=' + encodeURIComponent(tid)); } catch (e) {}
+    function ping() {
+        fetch('/__api/heartbeat', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ tabId: tid, action: 'ping' })
+        }).catch(function () {});
+    }
+    function bye() {
+        if (es) { try { es.close(); } catch (e) {} es = null; }
+        var payload = JSON.stringify({ tabId: tid, action: 'bye' });
+        if (navigator.sendBeacon) navigator.sendBeacon('/__api/heartbeat', new Blob([payload], { type: 'application/json' }));
+    }
+    ping();
+    setInterval(ping, 15000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) ping(); });
+    window.addEventListener('pagehide', bye);
+    window.addEventListener('beforeunload', bye);
+})();
+</script>
+</body>
+</html>

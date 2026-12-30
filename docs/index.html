@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folio · 笔记、博客与科研一体化工作台</title>
+    <meta name="description" content="Folio — 融合 Notion 风格块编辑、博客知识库阅读与研究生论文科研全流程的本地工作台">
+    <link rel="icon" type="image/png" sizes="256x256" href="./_theme/icon-256.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="./_theme/icon-48.png">
+    <link rel="icon" href="./_theme/logo.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="./_theme/vendor/vue.css">
+    <link rel="stylesheet" href="./_theme/vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="./_theme/style.css">
+
+    <!-- 尽早恢复主题与外观偏好，避免刷新闪白 -->
+    <script>
+        (function () {
+            try {
+                var prefs = JSON.parse(localStorage.getItem('pw-user-prefs') || '{}');
+                var mode = prefs.themeMode || localStorage.getItem('docsify-theme-mode') || 'system';
+                var isDark = mode === 'dark' ||
+                    (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                var root = document.documentElement;
+                if (isDark) root.classList.add('dark-scheme');
+                root.setAttribute('data-theme-mode', mode);
+                if (prefs.accent) root.style.setProperty('--pw-green', prefs.accent);
+                if (prefs.fontSize) root.style.setProperty('--pw-font-size', prefs.fontSize + 'px');
+                if (prefs.contentWidth) root.style.setProperty('--pw-content-max-w', prefs.contentWidth);
+                if (prefs.bodyColor && !isDark) root.style.setProperty('--pw-body-color', prefs.bodyColor);
+                if (!prefs.showStats) root.classList.add('pw-hide-stats');
+                if (prefs.showWordCount === false) root.classList.add('pw-hide-wordcount');
+                if (!prefs.showGuideBtn) root.classList.add('pw-hide-guide');
+                if (prefs.showEditBtn === false) root.classList.add('pw-hide-edit');
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+    <div id="app">加载中...</div>
+
+    <script src="./_theme/app.js"></script>
+
+    <!-- Docsify 核心与学术渲染插件（全本地离线资源） -->
+    <script src="./_theme/vendor/docsify.min.js"></script>
+    <script src="./_theme/vendor/zoom-image.min.js"></script>
+    <script src="./_theme/vendor/docsify-pagination.min.js"></script>
+    <script src="./_theme/vendor/countable.js"></script>
+
+    <!-- Prism 学术与开发常用语言语法高亮（全本地离线） -->
+    <script src="./_theme/vendor/prism/prism-python.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-json.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-yaml.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-bash.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-powershell.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-sql.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-latex.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-javascript.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-typescript.min.js"></script>
+    <script src="./_theme/vendor/prism/prism-markdown.min.js"></script>
+
+    <!-- KaTeX 数学与化学公式（全本地离线） -->
+    <script src="./_theme/vendor/katex/katex.min.js"></script>
+    <script src="./_theme/vendor/katex/mhchem.min.js"></script>
+
+    <!-- Mermaid 图表（全本地离线：流程图 / 时序图 / 类图 / 状态图 / 思维导图 mindmap） -->
+    <script src="./_theme/vendor/mermaid.min.js"></script>
+    <script src="./_theme/vendor/docsify-mermaid.js"></script>
+    <script>
+        if (window.mermaid) {
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'neutral',
+                themeVariables: { fontSize: '15px', fontFamily: 'system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif' },
+                flowchart: { useMaxWidth: false, htmlLabels: true },
+                sequence: { useMaxWidth: false }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-30 20:19:10",
+  "files": [
+    "README.md",
+    "stats.md",
+    "tutorial/blog-and-deploy.md",
+    "tutorial/editor-guide.md",
+    "tutorial/guide.md",
+    "tutorial/README.md"
+  ],
+  "titles": {
+    "README.md": "Folio · 笔记、博客与科研一体化工作台",
+    "stats.md": "知识库统计面板",
+    "tutorial/blog-and-deploy.md": "发布为个人博客与静态知识库",
+    "tutorial/editor-guide.md": "Notion 风格专属编辑器详解",
+    "tutorial/guide.md": "文档写作与学术排版完全指南",
+    "tutorial/README.md": "5 分钟快速上手与桌面快捷方式"
+  },
+  "dirs": {
+    "tutorial": "使用教程"
+  },
+  "pdfs": [
+    "_pdfs/sample.pdf"
+  ],
+  "archive": {
+    "files": [],
+    "dirs": []
+  }
+}

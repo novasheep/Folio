@@ -1,0 +1,31 @@
+# Contributing to Folio
+
+感谢你关注并愿意参与 **Folio** 的共建！无论是修复一个小 Bug、优化排版样式、新增科研/笔记模板，还是完善文档教程，都非常欢迎。
+
+## 开发原则
+
+Folio 坚持以下核心设计理念，请在提交改动前尽量保持一致：
+
+1. **零第三方依赖（Zero Dependencies）**：后端仅使用 Python 3.8+ 标准库，前端所有渲染库（Docsify、KaTeX、Mermaid、Prism、Marked）均本地离线内置于 `docs/_theme/vendor/`。
+2. **纯 Markdown 明文优先（Local-First）**：所有用户文档均以标准 Markdown 存储在 `docs/` 目录下，不绑定专有数据库格式。
+3. **静态部署友好**：`docs/` 必须能直接作为纯静态站点在 GitHub Pages / Vercel / Cloudflare Pages 运行，包括编辑器的在线体验沙盒模式。
+
+## 本地运行与调试
+
+```bash
+git clone https://github.com/novasheep/Folio.git
+cd Folio
+python scripts/serve_docs.py --port 3888
+```
+
+修改文档或索引逻辑后，可运行以下命令重建 BM25 搜索索引、统计面板与静态清单：
+
+```bash
+python scripts/build_index.py
+```
+
+## 提交 Pull Request
+
+1. Fork 本仓库并创建特性分支：`git checkout -b feat/your-feature`
+2. 保持提交记录清晰简洁（推荐使用 Conventional Commits，如 `feat: ...`、`fix: ...`、`docs: ...`）
+3. 推送分支并发起 Pull Request，附上改动说明及界面截图（如涉及 UI 变更）

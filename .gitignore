@@ -1,0 +1,15 @@
+# 运行时与临时文件
+.preview.pid
+.preview.log
+.tray.pid
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.app_profile/

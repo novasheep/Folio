@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- 东方青绿套色剪纸渐变（无镂空实心剪影） -->
+    <linearGradient id="pc-spine" x1="14" y1="6" x2="28" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="pc-top" x1="14" y1="6" x2="54" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="pc-mid" x1="14" y1="27" x2="48" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 主轴：剪纸立柱（底端纸刃斜切） -->
+  <path d="M14 11C14 8.5 16 6.5 18.5 6.5H27.5V51.5L22.5 57.5H16.5C15.1 57.5 14 56.4 14 55V11Z" fill="url(#pc-spine)"/>
+
+  <!-- 顶翼：飞檐剪纸折翼（右端锐利燕尾弧切） -->
+  <path d="M18.5 6.5H52.5C50.2 12.8 46.5 18.5 41.2 21.5H18.5C16 21.5 14 19.5 14 17V11C14 8.5 16 6.5 18.5 6.5Z" fill="url(#pc-top)"/>
+
+  <!-- 中翼：套色青绿折纸翼（剪纸弧切） -->
+  <path d="M18.5 27.5H46.5C44.4 33.2 41 38.2 36.2 41H18.5C16 41 14 39 14 36.5V32C14 29.5 16 27.5 18.5 27.5Z" fill="url(#pc-mid)"/>
+
+  <!-- 叠纸折痕微影 -->
+  <path d="M27.5 21.5L14 17.8V21.5H27.5Z" fill="#064e3b" fill-opacity="0.28"/>
+  <path d="M27.5 41L14 37.3V41H27.5Z" fill="#064e3b" fill-opacity="0.24"/>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "reader": {
+    "themeMode": "system",
+    "accent": "#1f7a4c",
+    "fontSize": 16.5,
+    "contentWidth": "920px",
+    "bodyColor": "#000000",
+    "showStats": false,
+    "showWordCount": true,
+    "showGuideBtn": false,
+    "showEditBtn": true
+  },
+  "editor": {
+    "themeMode": "system",
+    "fontSize": 15.5,
+    "lineHeight": 1.75,
+    "wide": false,
+    "canvasWidth": 780,
+    "defaultMode": "block",
+    "autoSave": false,
+    "rawSplit": true,
+    "syncScroll": true,
+    "showToc": true,
+    "showMinimap": true,
+    "showGuide": false,
+    "openMode": "browser",
+    "closeToExit": true
+  }
+}
