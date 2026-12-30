@@ -24,9 +24,9 @@
         fontSize: 16.5,
         contentWidth: '920px',
         bodyColor: '#000000',
-        showStats: false,
+        showStats: true,
         showWordCount: true,
-        showGuideBtn: false,
+        showGuideBtn: true,
         showEditBtn: true
     };
 
@@ -623,8 +623,7 @@
                     }).join('') + '</ul>' +
                 '</div>' +
                 '<div class="pw-nav-right">' +
-                    (/^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
-                        ? '<button id="pw-edit-btn" class="pw-icon-btn" type="button" title="在专属编辑器中编辑当前文档">' + EDIT_SVG + '</button>' : '') +
+                    '<button id="pw-edit-btn" class="pw-icon-btn" type="button" title="在专属编辑器中编辑当前文档（在线体验沙盒）">' + EDIT_SVG + '</button>' +
                     '<a id="pw-guide-btn" class="pw-icon-btn" href="#/tutorial/README" title="使用教程（含写作与排版指南）">' + HELP_SVG + '</a>' +
                     '<button id="pw-theme-btn" class="pw-icon-btn" type="button" aria-label="切换主题模式"></button>' +
                     '<button id="pw-settings-btn" class="pw-icon-btn" type="button" title="外观与阅读设置">' + SETTINGS_SVG + '</button>' +

@@ -5,9 +5,9 @@
     "fontSize": 16.5,
     "contentWidth": "920px",
     "bodyColor": "#000000",
-    "showStats": false,
+    "showStats": true,
     "showWordCount": true,
-    "showGuideBtn": false,
+    "showGuideBtn": true,
     "showEditBtn": true
   },
   "editor": {

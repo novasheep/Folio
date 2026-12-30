@@ -29,9 +29,9 @@
                 if (prefs.fontSize) root.style.setProperty('--pw-font-size', prefs.fontSize + 'px');
                 if (prefs.contentWidth) root.style.setProperty('--pw-content-max-w', prefs.contentWidth);
                 if (prefs.bodyColor && !isDark) root.style.setProperty('--pw-body-color', prefs.bodyColor);
-                if (!prefs.showStats) root.classList.add('pw-hide-stats');
+                if (prefs.showStats === false) root.classList.add('pw-hide-stats');
                 if (prefs.showWordCount === false) root.classList.add('pw-hide-wordcount');
-                if (!prefs.showGuideBtn) root.classList.add('pw-hide-guide');
+                if (prefs.showGuideBtn === false) root.classList.add('pw-hide-guide');
                 if (prefs.showEditBtn === false) root.classList.add('pw-hide-edit');
             } catch (e) {}
         })();
