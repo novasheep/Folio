@@ -158,13 +158,13 @@ flowchart LR
 
 ### 方式一：Windows 用户（推荐 · 像普通桌面软件一样使用）
 
-1. **获取代码**：
-   - **Git 用户**：
+1. **获取稳定版（推荐下载 Release 便携包）**：
+   - **直接下载稳定版压缩包（无需 Git）**：前往 [**GitHub Releases**](https://github.com/novasheep/Folio/releases/latest) 下载 `Folio-v*-portable.zip`，解压到任意目录（例如 `D:\Folio`）即可开箱使用（纯净本地版，无任何在线演示附加代码）。
+   - **Git 用户克隆**：
      ```bash
      git clone https://github.com/novasheep/Folio.git
      cd Folio
      ```
-   - **非 Git 用户**：点击本页面右上角绿色 **`<> Code` → `Download ZIP`**，解压到任意目录（例如 `D:\Folio`）。
 2. **创建桌面快捷方式（仅首次需要）**：
    进入 `bin/` 目录，双击 **`bin/创建桌面快捷方式.bat`**，桌面上会自动生成一个带专属图标的 **Folio** 快捷方式。
 3. **随开随关，优雅常驻**：
@@ -200,7 +200,7 @@ python3 scripts/serve_docs.py --port 3888
 
 ## 🚀 通过 GitHub Actions 一键部署个人博客
 
-本项目已内置开箱即用的 GitHub Actions 工作流 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)！每次你向 `main` 分支推送 Markdown 笔记，GitHub Actions 都会自动运行 `scripts/build_index.py` 重建 **BM25 搜索索引、统计面板与静态清单**，并将 `docs/` 自动部署到 GitHub Pages。
+本项目采用 **三分支隔离架构**（`main` 纯净稳定本地版 / `dev` 日常开发分支 / `demo` 独立在线演示分支），并内置开箱即用的 GitHub Actions 工作流 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)！推送至 `demo` 分支时会自动重建 **BM25 搜索索引、统计面板与静态清单**并上线 GitHub Pages，完全不影响本地纯净版。
 
 ### 3 步拥有你的免费在线知识库 & 博客：
 

@@ -1,6 +1,6 @@
 # 知识库统计面板
 
-> 更新时间：`2026-12-30 20:28:46`（启动服务、保存文档或运行 `scripts/build_index.py` 时自动刷新）
+> 更新时间：`2026-12-30 20:39:21`（启动服务、保存文档或运行 `scripts/build_index.py` 时自动刷新）
 
 <div class="stat-grid">
   <div class="stat-card"><div class="stat-card-title">公开文档</div><div class="stat-card-value">5</div><div class="stat-card-hint">共 6,012 字</div></div>
